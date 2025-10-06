@@ -2,8 +2,9 @@ import User from "../models/User.js";
 import bcrypt from "bcrypt";
 
 const UserResolver={
-    
-    getUserByEmail:async({email})=>
+  Query:{
+
+    getUserByEmail:async(_parent,{email})=>
     {
         try 
         {
@@ -20,7 +21,7 @@ const UserResolver={
      
     },
 
-    getUsers:async({})=>
+    getUsers:async()=>
     {
         try{
           return await User.find();
@@ -30,7 +31,7 @@ const UserResolver={
         }
         
     },
-    getUser: async ({email,id}) => {
+    getUser: async (_parent,{email,id}) => {
 
         if (email && id) {
             throw new Error("Provide either id or email")
@@ -62,8 +63,10 @@ const UserResolver={
 
         }
     },
-   
-    createUser:async({email,name,password,role})=>
+},
+  Mutation: {
+
+    createUser:async(_parent,{email,name,password,role})=>
     {
         try{
         const existingUser = await User.findOne({ email });
@@ -96,22 +99,22 @@ const UserResolver={
         throw new Error(`Failed to create User: ${err.message}`);
       }
     },
-    updateUser:async({id,name,password,role})=>
+    updateUser:async(_parent,{id,input})=>
     {
         try{
         const updatedUsers={};
-        if(name)
+        if(input.name)
         {
-            updatedUsers.name=name
+            updatedUsers.name=input.name
         }
-        if(password)
+        if(input.password)
         {
-            updatedUsers.password= await bcrypt.hash(password, 10);
+            updatedUsers.password= await bcrypt.hash(input.password, 10);
         }
 
-        if(role)
+        if(input.role)
         {
-            updatedUsers.role=role
+            updatedUsers.role=input.role
         }
 
         const updatedUser=await User.findByIdAndUpdate(id,updatedUsers,{ new: true });
@@ -133,7 +136,7 @@ const UserResolver={
       }
 
     },
-    deleteUser:async({id})=>  
+    deleteUser:async(_parent,{id})=>  
     {
         try{
          const deletedUser = await User.findByIdAndDelete(id);
@@ -144,7 +147,7 @@ const UserResolver={
             throw new Error(`Failed to delete User: ${err.message}`);
         }
     },
-  
+}
 }
 
 export default UserResolver;

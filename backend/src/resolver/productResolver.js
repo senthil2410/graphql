@@ -1,6 +1,7 @@
 import Product from "../models/Products.js";
 
 const productResolver={
+     Query:{
     getProduct:async({id})=>
     {
         try{
@@ -41,7 +42,10 @@ const productResolver={
         }
         
     },
+} ,
 
+ Mutation: {
+   
     createProduct: async ({ name, price, category, stock, inActive = true, adminId }) => 
     {
         try {
@@ -115,7 +119,7 @@ const productResolver={
        }
 
     }
-        
+ }      
 }
 
 export default productResolver;

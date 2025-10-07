@@ -57,6 +57,8 @@ const queryMutationSchema=`
 
         createOrder(input: OrderInput!): Order
 
+        deleteProduct(id: ID!): Boolean!
+
     }`
 
     export default queryMutationSchema;

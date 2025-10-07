@@ -1,5 +1,4 @@
-import { gql } from '@apollo/client';
-
+import { gql } from "@apollo/client";
 
 const USER_FIELDS = gql`
   fragment UserFields on User {
@@ -10,11 +9,10 @@ const USER_FIELDS = gql`
   }
 `;
 
-
-export const GET_USERS=gql`
-  query GetUsers{
-    getUsers{
-    ...UserFields
+export const GET_USERS = gql`
+  query GetUsers {
+    getUsers {
+      ...UserFields
     }
   }
   ${USER_FIELDS}
@@ -22,11 +20,11 @@ export const GET_USERS=gql`
 
 export const UPDATE_USER = gql`
   mutation UpdateUser($id: ID!, $input: UpdateUserInput) {
-  updateUser(id: $id, input: $input) {
-    ...UserFields
+    updateUser(id: $id, input: $input) {
+      ...UserFields
+    }
   }
-}
-   ${USER_FIELDS}
+  ${USER_FIELDS}
 `;
 
 export const DELETE_USER = gql`
@@ -43,5 +41,43 @@ export const GET_USER = gql`
       email
       role
     }
+  }
+`;
+
+export const GET_ORDERS = gql`
+  query GetOrders {
+    getOrders {
+      id
+      customer {
+        id
+        name
+      }
+      items {
+        productId {
+          id
+          name
+        }
+        quantity
+      }
+      price
+    }
+  }
+`;
+
+export const GET_PRODUCTS = gql`
+  query GetProducts {
+    getProducts {
+      id
+      name
+      price
+      category
+      stock
+    }
+  }
+`;
+
+export const DELETE_PRODUCT = gql`
+  mutation DeleteProduct($id: ID!) {
+    deleteProduct(id: $id)
   }
 `;

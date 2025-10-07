@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { GET_USER } from '../graphql/queries';
 
 const UserDetails=()=>
@@ -10,6 +10,14 @@ const UserDetails=()=>
         variables: { id }
     })
 
+    useEffect(() => {   
+    if (data?.getUser) {
+      localStorage.setItem('userId', data.getUser.id);
+      localStorage.setItem('userRole', data.getUser.role);
+    }
+  }, [data]);
+
+  
     if(loading)
     {
         return <p>Loading...</p>

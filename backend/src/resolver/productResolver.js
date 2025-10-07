@@ -28,6 +28,7 @@ const productResolver={
     {
         try{
             const products = await Product.find().populate("adminId");
+
             return products.map((product)=>(
             {
                 id: product._id.toString(),
@@ -116,6 +117,35 @@ const productResolver={
        {
           throw new Error(`Failed to update products: ${err.message}`);
            
+       }
+
+    },
+
+    deleteProduct:async(_parent,{id},context)=>
+    {
+        try{
+        const user = context.user;
+            
+         if(!user)
+         {
+            throw new Error("Unauthorized");
+         }
+         const product = await Product.findById(id);
+         if(!product)
+         {
+            throw new Error("No products found");
+         }
+         if (String(product.adminId) !== String(user.id)) 
+         {
+         throw new Error('Product admin can only delete');
+         }
+          const deleteProduct=await Product.findByIdAndDelete(id);
+          return !!deleteProduct
+
+       }
+       catch(err)
+       {
+        throw new Error(`Failed to delete product: ${err.message}`);
        }
 
     }

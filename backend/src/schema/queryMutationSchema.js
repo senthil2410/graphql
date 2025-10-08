@@ -12,6 +12,7 @@ const queryMutationSchema=`
 
         getOrder(id: ID!): Order
         getOrders: [Order!]!
+        node(id: ID!): Node
     }
         input UpdateUserInput {
             name: String
@@ -58,6 +59,13 @@ const queryMutationSchema=`
         createOrder(input: OrderInput!): Order
 
         deleteProduct(id: ID!): Boolean!
+
+        updateOrder(orderId: ID!, items: [OrderItemUpdate!]!): Order!
+
+        deleteOrder(orderId: ID!): Boolean!
+
+        registerUser(input: RegisterInput!): AuthPayload!
+        login(input: LoginInput!): AuthPayload!
 
     }`
 

@@ -6,7 +6,7 @@ const userSchema=`
      manager
    }
 
-    type User
+    type User implements Node
     {
         id:ID!
         email: String!

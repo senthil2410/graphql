@@ -2,7 +2,7 @@ import Product from "../models/Products.js";
 
 const productResolver={
      Query:{
-    getProduct:async({id})=>
+    getProduct:async(_parent,{id})=>
     {
         try{
         const product = await Product.findById(id).populate("adminId");
@@ -32,7 +32,7 @@ const productResolver={
             return products.map((product)=>(
             {
                 id: product._id.toString(),
-               ...product._doc,
+               ...product,
                admin: product.adminId,
             }
             ));
@@ -47,7 +47,7 @@ const productResolver={
 
  Mutation: {
    
-    createProduct: async ({ name, price, category, stock, inActive = true, adminId }) => 
+    createProduct: async (_parent,{ name, price, category, stock, inActive = true, adminId }) => 
     {
         try {
              const existing = await Product.findOne({ name });
@@ -79,7 +79,7 @@ const productResolver={
            }
     },
 
-    updateProduct:async ({id,price,quantity,category,stock,})=>
+    updateProduct:async (_parent,{id,price,quantity,category,stock,})=>
     {
         try{
             const updateFields={};

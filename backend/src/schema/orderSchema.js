@@ -3,6 +3,7 @@
   productId: Product!
   name: String!
   quantity: Int!
+
 }
 
 type Order {
@@ -21,6 +22,11 @@ input OrderItemInput {
 input OrderInput {
   customerId: ID!
   items: [OrderItemInput!]!
+}
+
+input OrderItemUpdate{
+  productId: ID!
+  quantity: Int!
 }
 
   `

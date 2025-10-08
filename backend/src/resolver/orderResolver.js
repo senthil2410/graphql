@@ -84,10 +84,72 @@ const orderResolver={
              return savedOrder;
 
             
+        },
+
+        updateOrder: async  (_parent, { orderId, items }) => {
+
+            const order = await Order.findById(orderId);
+            if (!order) 
+            {
+             throw new Error("Order not found");
+            }
+            let totalPrice = 0;
+
+            const updatedItems = [];
+
+            for (const item of items)
+            {
+                const product = await Product.findById(item.productId);
+
+                if(!product)
+                {
+                    throw new Error(`Product not found ${item.productId}`);
+                }
+
+                if (product.stock < item.quantity)
+                {
+                    throw new Error(`Insufficent stock for product ${product.name}`);
+                }
+
+                totalPrice += product.price * item.quantity;
+                
+                await Product.findByIdAndUpdate(item.productId, { $inc: { stock: -item.quantity } });
+
+                updatedItems.push({
+                    productId: item.productId,
+                    name: product.name,
+                    quantity: item.quantity,
+                    price: product.price,
+                  })
+
+            }
+            order.items = updatedItems;
+            order.price = totalPrice;
+
+            const savedOrder = await order.save();
+
+            await savedOrder.populate("customer");
+            await savedOrder.populate("items.productId");
+
+            return savedOrder;
+
+            }
+
+        },
+        deleteOrder: async (_parent, { orderId }) => 
+        {
+         
+            const order = await Order.findById(orderId);
+            if (!order)
+            {
+                return false;
+
+            }
+
+            const result= await Order.findByIdAndDelete(orderId);
+            return !!result;
+  
         }
     }
     
-    
-} 
-
 export default orderResolver;

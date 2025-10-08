@@ -20,10 +20,16 @@ import { useServer } from 'graphql-ws/lib/use/ws';
 import messageResolver from "./resolver/messageResolver.js";
 import messageSchema from "./schema/messageSchema.js";
 import { makeExecutableSchema } from "@graphql-tools/schema";
+import playgroundModule from 'graphql-playground-middleware-express';
+import sharedResolver from "./resolver/sharedResolver.js";
+import commonSchema from "./schema/commonShema.js";
+import hotelUsersSchema from "./schema/hotelUsersSchema.js";
+import hotelUserResolver from "./resolver/hotelUserResolver.js";
+const playground = playgroundModule.default;
 
 connectDb();
 
-const combineSchema =`${userSchema}${productSchema}${orderSchema}${sharedSchema}${messageSchema}`;
+const combineSchema =`${userSchema}${productSchema}${orderSchema}${sharedSchema}${messageSchema}${commonSchema}${hotelUsersSchema}`;
 
 const typeDefs = gql`${combineSchema}`;
 
@@ -34,19 +40,25 @@ const resolvers={
        ...userResolver.Query,
        ...productResolver.Query,
        ...orderResolver.Query,
-       ...messageResolver.Query
+       ...messageResolver.Query,
+       ...sharedResolver.Query,
+       
     },
     Mutation:{
         ...userResolver.Mutation,
         ...productResolver.Mutation,
         ...orderResolver.Mutation,
-        ...messageResolver.Mutation
+        ...messageResolver.Mutation,
+        ...hotelUserResolver.Mutation
         
     },
     Subscription:
     {
         ...messageResolver.Subscription
-    }
+    },
+    Node: {
+    ...sharedResolver.Node,       
+  }
 }
 
 //const rootValue = {...userResolver,...productResolver,};
@@ -68,6 +80,7 @@ const startServer=async()=>
         {
             typeDefs,
             resolvers,
+            introspection: process.env.NODE_ENV !== 'production',
             context:({req})=>
             {
                 const userId=req.headers['x-user-id'];
@@ -87,9 +100,7 @@ const startServer=async()=>
                 const userId=req.headers['x-user-id'];
                 const userRole=req.headers['x-user-role'];
 
-                console.log(userId);
-                
-
+               
                 return{
                     user: userId ? { id: userId, role: userRole } : null,
                 }
@@ -120,6 +131,7 @@ const startServer=async()=>
       wsServer
      
     );
+    app.get('/playground', playground({ endpoint: '/graphql' }));
   
     httpServer.listen(4000,()=>
     {

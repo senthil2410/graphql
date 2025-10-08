@@ -1,5 +1,6 @@
 const productSchema = `
-  type Product {
+type Product implements Node
+  {
     id: ID!
     name: String!
     price: Float!

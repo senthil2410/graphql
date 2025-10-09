@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const bookingSchema = new mongoose.Schema({
       user: {type: mongoose.Schema.Types.ObjectId,ref: 'HotelUser',required: true},
@@ -7,6 +7,7 @@ const bookingSchema = new mongoose.Schema({
       checkOutDate: {type: Date,required: true},
       status: {type: String,enum: ['pending', 'confirmed', 'cancelled'],default: 'pending'},
 },
+
  {timestamps:true}
 );
 

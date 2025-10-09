@@ -9,10 +9,16 @@ const queryMutationSchema=`
 
         getProduct(id: ID!): Product
         getProducts: [Product!]!
+        getProductsPagenation(cursor:ID!,limit:Int!):ProductsPage
 
         getOrder(id: ID!): Order
         getOrders: [Order!]!
         node(id: ID!): Node
+        getOrdersPagenation(offSet:Int!,limit:Int!):[Order!]!
+
+        getHotelUsers(offset:Int!,limit:Int!):[HotelUser!]!
+        getHotelUser(id:ID!):HotelUser
+        getRoomByNumber(number:Int!):Room
     }
         input UpdateUserInput {
             name: String
@@ -66,6 +72,12 @@ const queryMutationSchema=`
 
         registerUser(input: RegisterInput!): AuthPayload!
         login(input: LoginInput!): AuthPayload!
+
+        createRoom(input:RoomInput):Room
+        updateRoom(id:ID!,input:UpdateRoomInput):Room
+
+        createBooking(input: BookingInput!): Booking!
+        
 
     }`
 

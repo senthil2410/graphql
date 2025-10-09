@@ -1,5 +1,4 @@
-
-const userSchema=`
+const userSchema = `
    enum Role{
      admin
      user
@@ -9,7 +8,7 @@ const userSchema=`
     type User implements Node
     {
         id:ID!
-        email: String!
+        email:String!
         name:String!
         role:Role!
 
@@ -17,4 +16,4 @@ const userSchema=`
 
 `;
 
-export default userSchema
+export default userSchema;

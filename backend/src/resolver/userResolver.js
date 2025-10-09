@@ -140,7 +140,7 @@ const UserResolver={
     {
         try{
          const deletedUser = await User.findByIdAndDelete(id);
-         return !!deletedUser;
+         return !!deletedUser
         }
         catch(err)
         {

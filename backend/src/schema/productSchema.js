@@ -10,6 +10,11 @@ type Product implements Node
     admin: User!
   }
 
+  type ProductsPage {
+  products: [Product]
+  nextCursor: String
+}
+
 `;
 
 export default productSchema;

@@ -1,3 +1,4 @@
+import Order from "../models/Order.js";
 import Product from "../models/Products.js";
 
 const productResolver={
@@ -43,6 +44,36 @@ const productResolver={
         }
         
     },
+
+    getProductsPagenation:async(_parent,{cursor,limit},{db})=>
+    {
+        try{
+            const cursorId=cursor?{_id:{$gt:cursor}}:{};
+
+            const products=await Product.find(cursorId)
+                                      .limit(limit)
+                                      .sort({_id:1})
+
+            if(products.length==0)
+            {
+                return{products:[],nextCursor:null}
+            }
+
+            const nextCursor=products[products.length-1]._id.toString();
+
+            return{
+                products,
+                nextCursor
+            }
+
+        }
+
+        catch(err)
+        {
+            throw new Error(`Failed to fetch products ${err.message}`)
+
+        }
+    }
 } ,
 
  Mutation: {
@@ -142,7 +173,7 @@ const productResolver={
           const deleteProduct=await Product.findByIdAndDelete(id);
           return !!deleteProduct
 
-       }
+        }
        catch(err)
        {
         throw new Error(`Failed to delete product: ${err.message}`);

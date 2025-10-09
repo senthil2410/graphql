@@ -27,6 +27,19 @@ const orderResolver={
                 throw new Error('Failed to fetch orders');
             }
        
+        },
+
+        getOrdersPagenation:async(_parent,{offSet,limit})=>
+        {
+            try{
+               return await Order.find().skip(offSet).limit(limit).populate('customer').populate('items.productId');
+           
+            }
+            catch(err)
+            {
+               throw new Error("Failed to fetch orders")
+            }
+           
         }
 
     },
@@ -86,7 +99,7 @@ const orderResolver={
             
         },
 
-        updateOrder: async  (_parent, { orderId, items }) => {
+        updateOrder: async (_parent, { orderId, items }) => {
 
             const order = await Order.findById(orderId);
             if (!order) 

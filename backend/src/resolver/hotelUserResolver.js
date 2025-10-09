@@ -38,7 +38,6 @@ const hotelUserResolver = {
             await User.save();
 
             const token=jwt.sign({ userId: User._id, role: User.role },SECRET_KEY,{expiresIn:"1h"});
-
             return{ token, user:User}
         },
         
@@ -71,6 +70,32 @@ const hotelUserResolver = {
         }
         
 
+    },
+
+    Query:
+    {
+        getHotelUsers:async(_parent,{offset,limit})=>
+        {
+            try{
+                return await HotelUser.find().skip(offset).limit(limit)
+            }
+            catch(err)
+            {
+                 throw new Error(`Failed to get the Users ${err.message}`);
+            }
+        },
+
+        getHotelUser:async(_parent,{id})=>
+        {
+            try
+            {
+                return await HotelUser.findOne({_id:id});
+            }
+            catch(err)
+            {
+                throw new Error(`Failed to get Users ${err.message}`);
+            }
+        }
     }
 
 }
